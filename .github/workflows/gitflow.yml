@@ -1,0 +1,21 @@
+name: Gitflow
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  branch:
+    name: Gitflow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verso main solo da release/* o hotfix/*
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            release/*|hotfix/*) echo "Branch $HEAD_REF ammessa verso main." ;;
+            *) echo "::error::Verso main si arriva solo da release/* o hotfix/*. Questa PR parte da '$HEAD_REF': aprila verso develop."; exit 1 ;;
+          esac

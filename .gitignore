@@ -1,0 +1,5 @@
+/target/
+.env
+work/
+*.mp4
+*.wav

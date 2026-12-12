@@ -1,0 +1,41 @@
+name: CodeQL
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    # Gratis solo sui repository pubblici: sui privati richiede un piano a pagamento, quindi si ferma.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, rust]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cerca il codice da analizzare
+        id: src
+        run: |
+          if [ "${{ matrix.language }}" = "rust" ] && [ ! -f Cargo.toml ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "Nessun Cargo.toml: analisi Rust saltata."; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        if: steps.src.outputs.run == 'true'
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        if: steps.src.outputs.run == 'true'

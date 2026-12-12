@@ -1,0 +1,30 @@
+name: Segnala un bug
+description: Qualcosa non funziona come previsto
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Cosa succede
+      description: Cosa hai fatto, cosa ti aspettavi e cosa è successo.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passi per riprodurre
+      placeholder: "1. videoforge process ...\n2. ..."
+  - type: input
+    id: version
+    attributes:
+      label: Versione o commit
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operativo
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: Togli chiavi API, token e dati personali prima di incollare.
+      render: text

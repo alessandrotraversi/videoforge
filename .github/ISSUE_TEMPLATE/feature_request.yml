@@ -1,0 +1,19 @@
+name: Proponi una funzione
+description: Un'idea per migliorare VideoForge
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Che problema vuoi risolvere?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative considerate

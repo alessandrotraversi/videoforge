@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cerca il progetto Rust
+        id: cargo
+        run: |
+          if [ -f Cargo.toml ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; echo "Nessun Cargo.toml: controlli Rust saltati."; fi
+      - name: Toolchain
+        if: steps.cargo.outputs.found == 'true'
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - name: Formattazione
+        if: steps.cargo.outputs.found == 'true'
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        if: steps.cargo.outputs.found == 'true'
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+      - name: Test
+        if: steps.cargo.outputs.found == 'true'
+        run: cargo test --all --locked
+
+  audit:
+    name: Audit dipendenze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cerca il progetto Rust
+        id: cargo
+        run: |
+          if [ -f Cargo.lock ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "found=false" >> "$GITHUB_OUTPUT"; echo "Nessun Cargo.lock: audit saltato."; fi
+      - name: Installa cargo-audit
+        if: steps.cargo.outputs.found == 'true'
+        run: cargo install cargo-audit --locked
+      - name: cargo audit
+        if: steps.cargo.outputs.found == 'true'
+        run: cargo audit --deny warnings
