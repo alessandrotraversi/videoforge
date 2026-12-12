@@ -41,5 +41,6 @@ Gli stessi controlli girano in automatico su ogni pull request e devono passare 
 - Le decisioni architetturali nuove o cambiate hanno una ADR in `docs/adr/`.
 - Niente segreti, chiavi, dati personali o video di terzi nel repository.
 - Messaggi di commit brevi e al presente (es. "Aggiungi modalità blur al taglio verticale").
-- Contribuendo accetti che il tuo codice sia distribuito con la licenza del progetto (MIT OR Apache-2.0).
+- Contribuendo accetti che il tuo codice sia distribuito con la doppia licenza del progetto, `MIT OR Apache-2.0` (vedi [README](README.md#licenza) e ADR 0018), senza condizioni aggiuntive.
+- Ogni crate nuovo dichiara `license = "MIT OR Apache-2.0"` nel proprio `Cargo.toml`.
 - Vale il [Codice di condotta](CODE_OF_CONDUCT.md). Per i problemi di sicurezza segui [SECURITY.md](SECURITY.md).

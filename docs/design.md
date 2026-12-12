@@ -249,6 +249,6 @@ resolution = [1080, 1920]
 | [0015](adr/0015-repository-pubblico-fin-dall-inizio.md) | Repository pubblico fin dall'inizio | Accettata |
 | [0016](adr/0016-gitflow-e-protezione-delle-branch.md) | Gitflow e protezione di main e develop | Accettata |
 | [0017](adr/0017-sicurezza-open-source-solo-servizi-gratuiti.md) | Sicurezza per un progetto open source, solo con servizi gratuiti | Accettata |
-| [0018](adr/0018-licenza-mit-o-apache.md) | Licenza MIT OR Apache-2.0 | Proposta |
+| [0018](adr/0018-licenza-mit-o-apache.md) | Licenza MIT OR Apache-2.0 | Accettata |
 
 "Accettata" indica una decisione presa da Alessandro; "Proposta" una scelta tecnica da confermare.
