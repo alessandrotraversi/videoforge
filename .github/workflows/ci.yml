@@ -32,6 +32,9 @@ jobs:
       - name: Toolchain
         if: steps.cargo.outputs.found == 'true'
         run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - name: ffmpeg per le prove
+        if: steps.cargo.outputs.found == 'true'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Formattazione
         if: steps.cargo.outputs.found == 'true'
         run: cargo fmt --all -- --check
@@ -40,6 +43,8 @@ jobs:
         run: cargo clippy --all-targets --all-features --locked -- -D warnings
       - name: Test
         if: steps.cargo.outputs.found == 'true'
+        env:
+          VIDEOFORGE_REQUIRE_FFMPEG: "1"
         run: cargo test --all --locked
 
   audit:

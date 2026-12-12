@@ -37,6 +37,8 @@ VideoForge è un motore Rust (`core`) che trasforma un video lungo in Shorts ver
 
 **Workspace Cargo**
 
+I crate stanno in `crates/` e si chiamano `videoforge-core` e `videoforge-cli` (eseguibile `videoforge`): il nome `core` da solo è già quello della libreria standard di Rust.
+
 | Crate | Tipo | Responsabilità |
 |---|---|---|
 | `core` | libreria | Tutta la logica: lavori, passi della pipeline, modello dati, client delle API. Nessun `println!`, nessuna dipendenza da terminale o interfaccia: comunica tramite valori di ritorno ed eventi di avanzamento. |
