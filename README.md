@@ -27,4 +27,6 @@ Per segnalare una vulnerabilità segui [SECURITY.md](SECURITY.md). Non aprire is
 
 ## Licenza
 
-A scelta tra [MIT](LICENSE-MIT) e [Apache 2.0](LICENSE-APACHE).
+VideoForge è distribuito con doppia licenza `MIT OR Apache-2.0`: puoi scegliere tra [MIT](LICENSE-MIT) e [Apache 2.0](LICENSE-APACHE).
+
+Salvo indicazione contraria, ogni contributo inviato al progetto è distribuito con la stessa doppia licenza, senza condizioni aggiuntive.

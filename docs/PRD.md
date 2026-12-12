@@ -64,7 +64,7 @@ Nessun contenuto viene pubblicato senza un'approvazione esplicita per quel singo
 - Due versioni sullo stesso motore: una CLI da terminale (un comando semplice, tipo `videoforge process video.mp4`, più un file `config.toml`) e, più avanti, un'app con interfaccia grafica.
 - Chiavi API solo in variabili d'ambiente, mai nel repository.
 - Ogni passo è rieseguibile da solo (file intermedi su disco).
-- Codice open source e documentato, in un repository pubblico fin dall'inizio (licenza proposta: MIT OR Apache-2.0).
+- Codice open source e documentato, in un repository pubblico fin dall'inizio con doppia licenza MIT OR Apache-2.0 (ADR 0018).
 
 ## 6. Architettura e passi della pipeline
 
@@ -157,7 +157,6 @@ Valori da confermare con Alessandro:
 ## 12. Domande aperte
 
 - Nome definitivo del canale (il progetto si chiama VideoForge).
-- Licenza definitiva (proposta: MIT OR Apache-2.0, vedi ADR 0018).
 - Quale servizio di voce clonata, con quali condizioni d'uso.
 - Come approvare da telefono durante il lavoro (es. una piccola pagina web locale o un bot di messaggi).
 - Durata e struttura del video del venerdì.
