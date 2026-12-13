@@ -3,13 +3,13 @@ resolver = "3"
 members = ["crates/core", "crates/cli"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.0-beta.1"
 edition = "2024"
 rust-version = "1.85"
 repository = "https://github.com/alessandrotraversi/videoforge"
 
 [workspace.dependencies]
-videoforge-core = { path = "crates/core", version = "0.1.0" }
+videoforge-core = { path = "crates/core", version = "0.1.0-beta.1" }
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }

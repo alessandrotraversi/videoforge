@@ -7,12 +7,10 @@ Grazie per l'interesse. Il progetto usa **Gitflow** e accetta modifiche solo tra
 | Branch | Parte da | Torna in | A cosa serve |
 |---|---|---|---|
 | `main` | — | — | Solo versioni rilasciate, con tag `vX.Y.Z`. Protetta. |
-| `develop` | — | — | Integrazione, branch predefinita. Protetta. |
-| `feature/<nome>` | `develop` | `develop` | Nuove funzioni e modifiche normali. |
-| `release/<versione>` | `develop` | `main`, poi `main` → `develop` | Preparazione di una release. |
-| `hotfix/<versione>` | `main` | `main`, poi `main` → `develop` | Correzioni urgenti su una versione rilasciata. |
+| `develop` | — | `main` | Integrazione e ambiente di omologazione, branch predefinita. Protetta. Una release è una pull request da `develop` verso `main`. |
+| `feature/<nome>` | `develop` | `develop` | Nuove funzioni, modifiche normali e anche correzioni urgenti. |
 
-Un controllo automatico rifiuta le pull request verso `main` che non partono da `release/*` o `hotfix/*`. Dettagli in `docs/adr/0016-gitflow-e-protezione-delle-branch.md`.
+Un controllo automatico rifiuta le pull request verso `main` che non partono da `develop`. Dettagli in `docs/adr/0016-gitflow-e-protezione-delle-branch.md` e `docs/adr/0019-main-solo-da-develop.md`.
 
 ## Flusso tipico
 

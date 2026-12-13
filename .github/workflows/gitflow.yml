@@ -11,11 +11,15 @@ jobs:
     name: Gitflow
     runs-on: ubuntu-latest
     steps:
-      - name: Verso main solo da release/* o hotfix/*
+      - name: Verso main solo da develop
         env:
           HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
         run: |
-          case "$HEAD_REF" in
-            release/*|hotfix/*) echo "Branch $HEAD_REF ammessa verso main." ;;
-            *) echo "::error::Verso main si arriva solo da release/* o hotfix/*. Questa PR parte da '$HEAD_REF': aprila verso develop."; exit 1 ;;
-          esac
+          if [ "$HEAD_REF" = "develop" ] && [ "$HEAD_REPO" = "$BASE_REPO" ]; then
+            echo "Branch develop ammessa verso main."
+          else
+            echo "::error::Verso main si arriva solo da develop di questo repository (ADR 0019). Questa PR parte da '$HEAD_REPO:$HEAD_REF': aprila verso develop."
+            exit 1
+          fi
