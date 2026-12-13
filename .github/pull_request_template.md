@@ -15,6 +15,6 @@
 
 ## Checklist
 
-- [ ] La branch di destinazione è giusta (feature → `develop`; release/hotfix → `main`)
+- [ ] La branch di destinazione è giusta (feature → `develop`; solo `develop` → `main`)
 - [ ] Documentazione e ADR aggiornate se serve
 - [ ] Nessun segreto, dato personale o video di terzi aggiunto
