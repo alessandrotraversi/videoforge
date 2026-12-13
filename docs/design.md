@@ -37,6 +37,8 @@ VideoForge è un motore Rust (`core`) che trasforma un video lungo in Shorts ver
 
 **Workspace Cargo**
 
+I crate stanno in `crates/` e si chiamano `videoforge-core` e `videoforge-cli` (eseguibile `videoforge`): il nome `core` da solo è già quello della libreria standard di Rust.
+
 | Crate | Tipo | Responsabilità |
 |---|---|---|
 | `core` | libreria | Tutta la logica: lavori, passi della pipeline, modello dati, client delle API. Nessun `println!`, nessuna dipendenza da terminale o interfaccia: comunica tramite valori di ritorno ed eventi di avanzamento. |
@@ -247,8 +249,9 @@ resolution = [1080, 1920]
 | [0013](adr/0013-segreti-fuori-dal-repository.md) | Segreti solo in variabili d'ambiente e portachiavi | Proposta |
 | [0014](adr/0014-formati-json-versionati.md) | File intermedi JSON con versione dello schema | Proposta |
 | [0015](adr/0015-repository-pubblico-fin-dall-inizio.md) | Repository pubblico fin dall'inizio | Accettata |
-| [0016](adr/0016-gitflow-e-protezione-delle-branch.md) | Gitflow e protezione di main e develop | Accettata |
+| [0016](adr/0016-gitflow-e-protezione-delle-branch.md) | Gitflow e protezione di main e develop | Accettata, in parte sostituita da 0019 |
 | [0017](adr/0017-sicurezza-open-source-solo-servizi-gratuiti.md) | Sicurezza per un progetto open source, solo con servizi gratuiti | Accettata |
 | [0018](adr/0018-licenza-mit-o-apache.md) | Licenza MIT OR Apache-2.0 | Accettata |
+| [0019](adr/0019-main-solo-da-develop.md) | In main si arriva solo da develop | Accettata |
 
 "Accettata" indica una decisione presa da Alessandro; "Proposta" una scelta tecnica da confermare.

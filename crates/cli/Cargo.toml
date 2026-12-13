@@ -1,0 +1,23 @@
+[package]
+name = "videoforge-cli"
+description = "Riga di comando di VideoForge"
+license = "MIT OR Apache-2.0"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "videoforge"
+path = "src/main.rs"
+
+[dependencies]
+videoforge-core.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+serde_json.workspace = true

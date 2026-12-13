@@ -1,6 +1,6 @@
 # ADR 0016: Gitflow e protezione di main e develop
 
-- **Stato:** Accettata
+- **Stato:** Accettata, in parte sostituita da [ADR 0019](0019-main-solo-da-develop.md) (da dove si arriva in `main`)
 - **Data:** 12 dicembre 2026
 
 ## Contesto
