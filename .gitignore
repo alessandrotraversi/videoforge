@@ -3,3 +3,4 @@
 work/
 *.mp4
 *.wav
+/config.toml

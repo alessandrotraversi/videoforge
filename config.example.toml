@@ -1,0 +1,23 @@
+# Configurazione di VideoForge. Copia questo file in config.toml e cambia
+# solo quello che ti serve: i valori qui sotto sono i predefiniti.
+#
+# Niente chiavi o token qui dentro: arrivano dalle variabili d'ambiente o dal
+# portachiavi del sistema (ADR 0013). Un campo sconosciuto fa fallire la
+# lettura del file, così una chiave scritta per sbaglio non passa inosservata.
+
+[paths]
+# Cartella dei lavori: un'altra cartella per ogni video. `~` è la tua cartella utente.
+work_dir = "~/VideoForge/work"
+# Modello Whisper GGML (servirà dalla trascrizione).
+whisper_model = "~/VideoForge/models/ggml-medium.bin"
+
+[select]
+clips_min = 3
+clips_max = 5
+# Durata minima e massima di uno Short, in secondi.
+clip_seconds = [20, 60]
+
+[cut]
+# "blur": video intero con sfondo sfocato; "crop": ritaglio centrale.
+mode = "blur"
+resolution = [1080, 1920]

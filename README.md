@@ -11,7 +11,26 @@ Pipeline open source in Rust che trasforma un video lungo in Shorts verticali pe
 
 Due versioni sullo stesso motore: CLI da terminale (MVP) e, più avanti, un'app con interfaccia grafica (Tauri).
 
-Stato: progettazione. Documenti:
+## Stato
+
+Fase 1 (MVP da terminale) in corso. Oggi la CLI crea il lavoro per un video ed estrae l'audio; trascrizione, selezione dei momenti, taglio e revisione arrivano nelle prossime tappe.
+
+## Provarlo
+
+Servono [Rust](https://www.rust-lang.org/tools/install) e [ffmpeg](https://ffmpeg.org/download.html) (con `ffprobe`) nel PATH.
+
+```bash
+cargo build --release
+cp config.example.toml config.toml   # facoltativo: senza file valgono i predefiniti
+./target/release/videoforge doctor               # controlla ffmpeg, cartelle e modello Whisper
+./target/release/videoforge process video.mp4    # crea il lavoro ed estrae l'audio
+./target/release/videoforge status <id-lavoro>   # a che punto è ogni passo
+```
+
+Ogni comando accetta `--json` per l'uso da script e `--config <file>`. Il codice è un workspace Cargo con due crate: `crates/core` (il motore, `videoforge-core`) e `crates/cli` (l'eseguibile `videoforge`).
+
+## Documenti
+
 
 - [PRD](docs/PRD.md)
 - [Design doc](docs/design.md)
